@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk — Prelovia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="p-2 rounded-full hover:bg-slate-100 text-slate-600 transition" title="Kembali ke Beranda">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </a>
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-700 to-rose-900 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+                        P
+                    </div>
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900">Pre<span class="text-rose-700">lovia</span></span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button onclick="toggleDetailLove()" id="navLoveBtn" class="p-2 text-slate-600 hover:bg-slate-100 rounded-full transition" title="Simpan ke Favorit">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                </button>
+                <a href="index.html" class="text-xs font-bold text-slate-600 hover:text-rose-700 px-3 py-2 rounded-full bg-slate-100 transition">
+                    Beranda
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA DETAIL PRODUK -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-4">
+                <div class="relative aspect-square sm:aspect-[4/3] bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-2xs">
+                    <img id="mainImage" src="" alt="Foto Produk" class="w-full h-full object-cover transition duration-300">
+                    <div class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur text-white text-xs font-bold px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
+                        <i data-lucide="camera" class="w-3.5 h-3.5 text-rose-400"></i>
+                        <span id="activeMediaLabel">Foto Utama</span>
+                    </div>
+                    <span id="conditionBadge" class="absolute top-4 right-4 bg-white/95 backdrop-blur text-emerald-700 border border-emerald-200 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-xs">
+                        Like New
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-4 gap-3" id="thumbnailGrid"></div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                            <i data-lucide="info" class="w-4 h-4 text-rose-700"></i>
+                            Transparansi Kondisi Preloved
+                        </h3>
+                        <span class="text-[11px] font-semibold text-slate-400">Wajib Diisi Jujur oleh Penjual</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-slate-400 mb-0.5">Merek / Brand</p>
+                            <p id="specBrand" class="font-bold text-slate-800">-</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-slate-400 mb-0.5">Ukuran / Varian</p>
+                            <p id="specSize" class="font-bold text-slate-800">-</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-slate-400 mb-0.5">Lama Pemakaian</p>
+                            <p id="specUsage" class="font-bold text-slate-800">-</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-slate-400 mb-0.5">Alasan Dijual</p>
+                            <p id="specReason" class="font-bold text-slate-800">-</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 flex items-start gap-3">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="text-xs font-bold text-amber-900">Catatan Kejujuran / Detail Minus:</p>
+                            <p id="specMinus" class="text-xs text-amber-800 mt-0.5 leading-relaxed">-</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-900 mb-1.5">Deskripsi Lengkap Penjual</h4>
+                        <p id="productDesc" class="text-xs text-slate-600 leading-relaxed">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-5">
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-2xs space-y-5">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-xs text-slate-500">
+                            <span id="productCategory" class="font-semibold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">Kategori</span>
+                            <span id="productCity" class="flex items-center gap-1 font-medium"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-700"></i> Kota</span>
+                        </div>
+                        <h1 id="productTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">Nama Produk</h1>
+                    </div>
+
+                    <div class="pt-1">
+                        <p id="productOldPrice" class="text-xs text-slate-400 line-through hidden">Rp 0</p>
+                        <div class="flex items-baseline gap-2">
+                            <p id="productPrice" class="text-3xl font-extrabold text-slate-900">Rp 0</p>
+                            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Bisa Nego</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-3.5 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-900">Dilindungi Rekber Prelovia</p>
+                            <p class="text-[11px] text-slate-500">Uangmu ditahan sistem & baru cair ke penjual setelah barang kamu terima sesuai foto.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 pt-1">
+                        <button onclick="goToCheckoutDirect()" class="w-full py-3.5 rounded-2xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span>Beli Aman Sekarang</span>
+                        </button>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="openNegoModal()" class="py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="tag" class="w-4 h-4 text-rose-400"></i>
+                                <span>Tawar Harga</span>
+                            </button>
+                            <button onclick="goToChatDirect()" class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Chat Penjual</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 text-white font-extrabold flex items-center justify-center text-lg">
+                                <span id="sellerInitial">P</span>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <h3 id="sellerUsername" class="font-bold text-sm text-slate-900">@username</h3>
+                                    <span title="Identitas KTP & Rekening Terverifikasi" class="text-rose-700">
+                                        <i data-lucide="badge-check" class="w-4 h-4 fill-rose-50"></i>
+                                    </span>
+                                </div>
+                                <div id="amanahBadge" class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full mt-1">
+                                    <i data-lucide="award" class="w-3 h-3 text-amber-600"></i>
+                                    <span>Penjual Amanah Terverifikasi KTP</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-right">
+                            <div class="flex items-center justify-end gap-1 text-sm font-extrabold text-slate-900">
+                                <span>⭐</span>
+                                <span id="sellerRating">4.9</span>
+                            </div>
+                            <p id="sellerReviewsCount" class="text-[11px] text-slate-400">48 ulasan jujur</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 pt-1">
+                        <p class="text-xs font-bold text-slate-900">Ulasan Pembeli Sebelumnya</p>
+                        <div id="reviewList" class="space-y-2"></div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">Menemukan kejanggalan pada barang/akun ini?</span>
+                        <button onclick="openReportModal()" class="inline-flex items-center gap-1 text-xs font-bold text-rose-700 hover:text-rose-900 hover:underline transition">
+                            <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                            <span>Laporkan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL NEGO -->
+    <div id="negoModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-900">Ajukan Penawaran ke Chat</h3>
+                <button onclick="closeModal('negoModal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div>
+                <p id="negoTitle" class="text-xs font-bold text-slate-800"></p>
+                <p id="negoCurrentPrice" class="text-xs text-rose-700 font-extrabold mt-0.5"></p>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Tawaranmu (Rp)</label>
+                <input type="number" id="offerInput" placeholder="Masukkan nominal tawaran..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:border-rose-700">
+            </div>
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeModal('negoModal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
+                <button onclick="submitOffer()" class="flex-1 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold">Lanjut ke Chat Nego</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL REPORT -->
+    <div id="reportModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-rose-800">Laporkan Penjual / Barang Bermasalah</h3>
+                <button onclick="closeModal('reportModal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <textarea id="reportDesc" rows="3" placeholder="Jelaskan detail kejanggalan barang atau perilaku penjual..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-rose-700"></textarea>
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeModal('reportModal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
+                <button onclick="submitReport()" class="flex-1 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold">Kirim Laporan ke Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-400"></i>
+        <span id="toastMsg">Notifikasi</span>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, title: "Jaket Coach Uniqlo Original Navy", category: "Pakaian", brand: "Uniqlo", size: "Size L", condition: "Like New", price: 220000, oldPrice: 280000, city: "Bandung", seller: "dimas_thrift", rating: 4.9, reviewsCount: 48, isAmanah: true, usage: "Dipakai 2x ke acara", reason: "Kekecilan di bagian bahu", minusDetail: "Tidak ada robek atau noda. Hanya sedikit kerutan penyimpanan di lemari.", desc: "Dijual jaket coach Uniqlo warna navy gelap, beli langsung di store resmi Bandung.", gallery: [{ label: "Foto Utama", url: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Detail Bahan", url: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Foto Detail Minus", url: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80", isMinus: true }, { label: "Tampak Dalam", url: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80", isMinus: false }], buyerReviews: [{ user: "fajar_nugraha", stars: 5, text: "Barang sesuai foto banget, penjual jujur jelasin detailnya." }] },
+            { id: 2, title: "Sepatu Nike Air Force 1 White", category: "Sepatu & Tas", brand: "Nike", size: "Size 42 (26.5 cm)", condition: "Good (90%)", price: 450000, oldPrice: 520000, city: "Jakarta", seller: "kicks_amanah", rating: 5.0, reviewsCount: 112, isAmanah: true, usage: "Pemakaian 4 bulan", reason: "Sudah ganti sepatu baru", minusDetail: "Ada lipatan wajar di bagian depan sepatu dan sedikit kotor di bagian tapak bawah.", desc: "Nike Air Force 1 Low original, tembus kode SKU. Sudah di-deep clean.", gallery: [{ label: "Foto Utama", url: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Tampak Samping", url: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Foto Detail Minus", url: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80", isMinus: true }, { label: "Outsole Bawah", url: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80", isMinus: false }], buyerReviews: [{ user: "rizky_pratama", stars: 5, text: "Penjual super amanah! Minus difotoin jelas sebelum deal." }] },
+            { id: 3, title: "Kamera Mirrorless Sony A6000 Kit", category: "Hobi", brand: "Sony", size: "Body + Lensa 16-50mm", condition: "Like New", price: 4350000, oldPrice: null, city: "Sukabumi", seller: "reza_motret", rating: 4.9, reviewsCount: 27, isAmanah: true, usage: "Shutter Count 4.200", reason: "Upgrade ke fullframe", minusDetail: "Sensor bersih bebas jamur, layar sudah terpasang anti gores.", desc: "Sony A6000 warna hitam mulus, kelengkapan baterai ori, charger, strap.", gallery: [{ label: "Foto Utama", url: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Lensa Kit", url: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Foto Detail Minus", url: "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=800&q=80", isMinus: true }, { label: "Kelengkapan", url: "https://images.unsplash.com/photo-1519638831568-d9897f54ed69?auto=format&fit=crop&w=800&q=80", isMinus: false }], buyerReviews: [{ user: "andi_wijaya", stars: 5, text: "Kamera normal semua sesuai deskripsi, aman banget pakai rekber." }] },
+            { id: 4, title: "Headphone Sony WH-1000XM4", category: "Elektronik", brand: "Sony", size: "Fullset + Hardcase", condition: "Ada Minus", price: 1650000, oldPrice: 1900000, city: "Jakarta", seller: "gadget_second", rating: 4.6, reviewsCount: 9, isAmanah: false, usage: "Pemakaian 1 tahun", reason: "Jarang dipakai kerja", minusDetail: "Busa earcup bagian dalam kulitnya mulai mengelupas (cek Foto Detail Minus).", desc: "Sony WH-1000XM4 warna hitam, baterai masih awet 20 jam lebih.", gallery: [{ label: "Foto Utama", url: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Hardcase", url: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Foto Detail Minus", url: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80", isMinus: true }, { label: "Tampak Samping", url: "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80", isMinus: false }], buyerReviews: [{ user: "kevin_lim", stars: 5, text: "Suara mantap, minus sesuai sama foto." }] },
+            { id: 5, title: "Tas Ransel Fjallraven Kanken Classic", category: "Sepatu & Tas", brand: "Fjallraven", size: "16 Liter", condition: "Like New", price: 550000, oldPrice: 650000, city: "Surabaya", seller: "nadia_preloved", rating: 4.9, reviewsCount: 64, isAmanah: true, usage: "Jarang dipakai", reason: "Punya warna lain", minusDetail: "Warna masih pekat, resleting YKK lancar jaya. Tidak ada minus.", desc: "Kanken Classic original, beli di distributor resmi.", gallery: [{ label: "Foto Utama", url: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Logo Reflektor", url: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Foto Detail Minus", url: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=800&q=80", isMinus: true }, { label: "Bagian Dalam", url: "https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=800&q=80", isMinus: false }], buyerReviews: [{ user: "putri_ayu", stars: 5, text: "Tasnya mulus banget kayak baru beli di mall!" }] },
+            { id: 6, title: "Kemeja Flanel Uniqlo Kotak Merah", category: "Pakaian", brand: "Uniqlo", size: "Size M", condition: "Good (92%)", price: 115000, oldPrice: null, city: "Sukabumi", seller: "alvin_wardrobe", rating: 4.7, reviewsCount: 14, isAmanah: false, usage: "Dipakai kuliah 1 semester", reason: "Lemari sudah penuh", minusDetail: "Sedikit berbulu halus di bagian lengan karena pencucian wajar.", desc: "Flanel Uniqlo bahan katun lembut dan adem. Kancing lengkap semua.", gallery: [{ label: "Foto Utama", url: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Motif Kain", url: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80", isMinus: false }, { label: "Foto Detail Minus", url: "https://images.unsplash.com/photo-1589310243389-96a5483213a8?auto=format&fit=crop&w=800&q=80", isMinus: true }, { label: "Kerapihan Jahitan", url: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80", isMinus: false }], buyerReviews: [{ user: "rendi_k", stars: 5, text: "Harga terjangkau, barang masih oke banget." }] }
+        ];
+
+        const params = new URLSearchParams(window.location.search);
+        const productId = Number(params.get('id')) || 1;
+        const currentProduct = products.find(p => p.id === productId) || products[0];
+        let isLoved = false;
+
+        function checkAuthRequired() {
+            if (!localStorage.getItem('prelovia_user')) {
+                window.location.href = 'auth.html?reason=login_required';
+                return false;
+            }
+            return true;
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function initPage() {
+            document.title = `${currentProduct.title} — Prelovia`;
+            document.getElementById('productCategory').textContent = currentProduct.category;
+            document.getElementById('productCity').innerHTML = `<i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-700"></i> ${currentProduct.city}`;
+            document.getElementById('productTitle').textContent = currentProduct.title;
+            document.getElementById('conditionBadge').textContent = currentProduct.condition;
+            document.getElementById('productPrice').textContent = formatRupiah(currentProduct.price);
+
+            if (currentProduct.oldPrice) {
+                const oldEl = document.getElementById('productOldPrice');
+                oldEl.textContent = formatRupiah(currentProduct.oldPrice);
+                oldEl.classList.remove('hidden');
+            }
+
+            document.getElementById('specBrand').textContent = currentProduct.brand;
+            document.getElementById('specSize').textContent = currentProduct.size;
+            document.getElementById('specUsage').textContent = currentProduct.usage;
+            document.getElementById('specReason').textContent = currentProduct.reason;
+            document.getElementById('specMinus').textContent = currentProduct.minusDetail;
+            document.getElementById('productDesc').textContent = currentProduct.desc;
+
+            document.getElementById('sellerInitial').textContent = currentProduct.seller.charAt(0).toUpperCase();
+            document.getElementById('sellerUsername').textContent = '@' + currentProduct.seller;
+            document.getElementById('sellerRating').textContent = currentProduct.rating;
+            document.getElementById('sellerReviewsCount').textContent = `${currentProduct.reviewsCount} ulasan jujur`;
+            if (!currentProduct.isAmanah) {
+                document.getElementById('amanahBadge').classList.add('hidden');
+            }
+
+            setMainMedia(0);
+            const thumbGrid = document.getElementById('thumbnailGrid');
+            thumbGrid.innerHTML = currentProduct.gallery.map((g, idx) => `
+                <button onclick="setMainMedia(${idx})" class="relative aspect-square rounded-2xl overflow-hidden border-2 ${idx === 0 ? 'border-rose-700' : 'border-transparent'} hover:border-rose-500 transition bg-white group">
+                    <img src="${g.url}" class="w-full h-full object-cover">
+                    <span class="absolute bottom-1 left-1 right-1 ${g.isMinus ? 'bg-amber-600 text-white' : 'bg-slate-900/75 text-white'} text-[9px] font-bold px-1.5 py-0.5 rounded text-center truncate">
+                        ${g.label}
+                    </span>
+                </button>
+            `).join('');
+
+            document.getElementById('reviewList').innerHTML = currentProduct.buyerReviews.map(r => `
+                <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 text-xs space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800">@${r.user}</span>
+                        <span class="text-amber-500 text-[11px]">${'⭐'.repeat(r.stars)}</span>
+                    </div>
+                    <p class="text-slate-600 text-[11px]">"${r.text}"</p>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function setMainMedia(index) {
+            const media = currentProduct.gallery[index];
+            document.getElementById('mainImage').src = media.url;
+            document.getElementById('activeMediaLabel').textContent = media.label;
+        }
+
+        function goToCheckoutDirect() {
+            if (!checkAuthRequired()) return;
+            window.location.href = `checkout.html?price=${currentProduct.price}&item=${encodeURIComponent(currentProduct.title)}&seller=${currentProduct.seller}`;
+        }
+
+        function goToChatDirect() {
+            if (!checkAuthRequired()) return;
+            window.location.href = `chat-nego.html?id=${currentProduct.id}`;
+        }
+
+        function toggleDetailLove() {
+            if (!checkAuthRequired()) return;
+            isLoved = !isLoved;
+            const btn = document.getElementById('navLoveBtn');
+            btn.innerHTML = `<i data-lucide="heart" class="w-5 h-5 ${isLoved ? 'fill-rose-700 text-rose-700' : 'text-slate-600'}"></i>`;
+            lucide.createIcons();
+            showToast(isLoved ? 'Disimpan ke Favorit!' : 'Dihapus dari Favorit.');
+        }
+
+        function openNegoModal() {
+            if (!checkAuthRequired()) return;
+            document.getElementById('negoTitle').textContent = currentProduct.title;
+            document.getElementById('negoCurrentPrice').textContent = `Harga Awal: ${formatRupiah(currentProduct.price)}`;
+            const modal = document.getElementById('negoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openReportModal() {
+            if (!checkAuthRequired()) return;
+            const modal = document.getElementById('reportModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOffer() {
+            const val = document.getElementById('offerInput').value;
+            if (!val || val <= 0) {
+                showToast('Masukkan nominal tawaran dulu bro!');
+                return;
+            }
+            window.location.href = `chat-nego.html?id=${currentProduct.id}&offer=${val}`;
+        }
+
+        function submitReport() {
+            const desc = document.getElementById('reportDesc').value.trim();
+            if (!desc) {
+                showToast('Isi detail kronologi laporan dulu ya bro!');
+                return;
+            }
+            closeModal('reportModal');
+            document.getElementById('reportDesc').value = '';
+            showToast('Laporan terkirim ke Tim Moderasi Prelovia.');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        initPage();
+    </script>
+</body>
+</html>

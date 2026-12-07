@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Panel — Prelovia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <header class="sticky top-0 z-40 bg-slate-950 text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-rose-800 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+                        P
+                    </div>
+                    <span class="font-extrabold text-xl tracking-tight text-white">Pre<span class="text-rose-500">lovia</span></span>
+                </a>
+                <span class="bg-rose-600/20 border border-rose-500/40 text-rose-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                    SUPER ADMIN (MYSQL LIVE)
+                </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="text-xs font-bold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-3.5 py-2 rounded-full transition flex items-center gap-1.5">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Lihat Website Utama</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs">
+                <p class="text-xs text-slate-500 font-semibold">Pendapatan Komisi Admin</p>
+                <p class="text-2xl font-extrabold text-slate-900 mt-2">Rp 4.850.000</p>
+                <p class="text-[11px] text-emerald-600 font-semibold mt-1">Dari fee transaksi 3%</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs">
+                <p class="text-xs text-slate-500 font-semibold">Laporan Penipuan Aktif</p>
+                <p id="statReports" class="text-2xl font-extrabold text-rose-700 mt-2">0 Kasus</p>
+                <p class="text-[11px] text-slate-400 mt-1">Tersinkron dari database</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs">
+                <p class="text-xs text-slate-500 font-semibold">Antrean Verifikasi KTP</p>
+                <p id="statKyc" class="text-2xl font-extrabold text-slate-900 mt-2">0 Penjual</p>
+                <p class="text-[11px] text-slate-400 mt-1">Cek kecocokan KTP & rekening</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-2xs">
+                <p class="text-xs text-slate-500 font-semibold">Total Dana Rekber Ditahan</p>
+                <p class="text-2xl font-extrabold text-slate-900 mt-2">Rp 12.430.000</p>
+                <p class="text-[11px] text-slate-400 mt-1">Sistem rekber aktif</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <button onclick="switchAdminTab('reports', this)" class="admin-tab bg-rose-700 text-white px-4 py-2.5 rounded-full text-xs font-bold shrink-0 transition flex items-center gap-1.5 shadow-2xs">
+                <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                <span>Laporan Penipuan & Komplain</span>
+            </button>
+            <button onclick="switchAdminTab('kyc', this)" class="admin-tab bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-full text-xs font-bold shrink-0 transition flex items-center gap-1.5">
+                <i data-lucide="badge-check" class="w-4 h-4"></i>
+                <span>Persetujuan KTP Penjual</span>
+            </button>
+        </div>
+
+        <section id="admin-reports" class="admin-section space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-2xs space-y-4">
+                <div class="border-b border-slate-100 pb-3">
+                    <h2 class="font-extrabold text-base text-slate-900">Pusat Keamanan & Sengketa Transaksi</h2>
+                    <p class="text-xs text-slate-500">Blokir akun penipu secara permanen langsung ke database MySQL.</p>
+                </div>
+                <div id="reportsContainer" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <section id="admin-kyc" class="admin-section hidden space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-2xs space-y-4">
+                <div class="border-b border-slate-100 pb-3">
+                    <h2 class="font-extrabold text-base text-slate-900">Antrean Verifikasi Identitas Penjual (KYC)</h2>
+                    <p class="text-xs text-slate-500">Setujui pengajuan KTP penjual agar lencana terverifikasi aktif di akunnya.</p>
+                </div>
+                <div id="kycContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-400"></i>
+        <span id="toastMsg">Notifikasi</span>
+    </div>
+
+    <script>
+        const API_BASE = window.location.port === '3000' ? '' : 'http://localhost:3000';
+
+        function switchAdminTab(tab, btn) {
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`admin-${tab}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab').forEach(b => {
+                b.className = 'admin-tab bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-full text-xs font-bold shrink-0 transition flex items-center gap-1.5';
+            });
+            btn.className = 'admin-tab bg-rose-700 text-white px-4 py-2.5 rounded-full text-xs font-bold shrink-0 transition flex items-center gap-1.5 shadow-2xs';
+            lucide.createIcons();
+        }
+
+        async function loadAdminData() {
+            try {
+                const res = await fetch(`${API_BASE}/api/admin/overview`);
+                const data = await res.json();
+
+                const openReports = data.reports.filter(r => r.status === 'open');
+                document.getElementById('statReports').textContent = `${openReports.length} Kasus`;
+
+                const pendingKyc = data.kycList.filter(k => k.status === 'pending');
+                document.getElementById('statKyc').textContent = `${pendingKyc.length} Penjual`;
+
+                document.getElementById('reportsContainer').innerHTML = data.reports.map(rep => `
+                    <div class="border ${rep.status === 'open' ? 'border-rose-200 bg-rose-50/20' : 'border-slate-200 bg-slate-50'} rounded-2xl p-5 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-rose-700 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">${rep.reason}</span>
+                                <span class="text-xs font-bold text-slate-900">Terlapor: @${rep.accused_username}</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-700 bg-white p-3.5 rounded-xl border border-slate-200/70">
+                            <strong>Barang:</strong> ${rep.product_title || 'Produk Preloved'}<br>
+                            <strong>Pelapor (@${rep.reporter_username}):</strong> "${rep.description}"
+                        </p>
+                        ${rep.status === 'open' ? `
+                            <div class="flex justify-end gap-2">
+                                <button onclick="resolveReport(${rep.id}, 'rejected')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-600">Tolak Laporan</button>
+                                <button onclick="resolveReport(${rep.id}, 'banned')" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold">Blokir Permanen Akun</button>
+                            </div>
+                        ` : `
+                            <p class="text-xs font-extrabold ${rep.status === 'resolved_banned' ? 'text-rose-700' : 'text-slate-500'}">
+                                ${rep.status === 'resolved_banned' ? '✓ Akun pelaku sudah diblokir permanen di MySQL.' : '✓ Laporan ditolak.'}
+                            </p>
+                        `}
+                    </div>
+                `).join('');
+
+                document.getElementById('kycContainer').innerHTML = data.kycList.map(k => `
+                    <div class="border border-slate-200 rounded-2xl p-5 space-y-3 bg-slate-50/50">
+                        <div>
+                            <p class="text-sm font-extrabold text-slate-900">@${k.username}</p>
+                            <p class="text-xs font-bold text-slate-600">${k.account_holder_name}</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200/70 text-xs space-y-1">
+                            <p class="text-slate-500">NIK KTP: <strong class="text-slate-800">${k.nik_ktp}</strong></p>
+                            <p class="text-slate-500">Rekening: <strong class="text-slate-800">${k.payment_channel} — ${k.account_number}</strong></p>
+                        </div>
+                        ${k.status === 'pending' ? `
+                            <div class="flex gap-2">
+                                <button onclick="approveKyc(${k.id}, 'rejected')" class="flex-1 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-600">Tolak</button>
+                                <button onclick="approveKyc(${k.id}, 'approved')" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Setujui Verifikasi</button>
+                            </div>
+                        ` : `
+                            <p class="text-xs font-extrabold ${k.status === 'approved' ? 'text-emerald-700' : 'text-rose-700'}">
+                                ${k.status === 'approved' ? '✓ Terverifikasi di Database' : '✕ Ditolak'}
+                            </p>
+                        `}
+                    </div>
+                `).join('');
+
+                lucide.createIcons();
+            } catch (e) {
+                showToast('Gagal memuat data Admin dari server.');
+            }
+        }
+
+        async function resolveReport(id, action) {
+            const res = await fetch(`${API_BASE}/api/admin/reports/${id}/resolve`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action })
+            });
+            const data = await res.json();
+            showToast(data.message);
+            loadAdminData();
+        }
+
+        async function approveKyc(id, status) {
+            const res = await fetch(`${API_BASE}/api/admin/kyc/${id}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status })
+            });
+            const data = await res.json();
+            showToast(data.message);
+            loadAdminData();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => { toast.classList.add('translate-y-20', 'opacity-0'); }, 3400);
+        }
+
+        loadAdminData();
+    </script>
+</body>
+</html>

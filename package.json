@@ -1,0 +1,9 @@
+{
+  "name": "prelovia-marketplace",
+  "version": "1.0.0",
+  "description": "Aplikasi Marketplace Preloved Prelovia",
+  "scripts": {
+    "build": "cd backend && npm install",
+    "start": "cd backend && node server.js"
+  }
+}

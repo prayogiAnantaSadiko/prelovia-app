@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Aman Rekber — Prelovia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button onclick="history.back()" class="p-2 rounded-full hover:bg-slate-100 text-slate-600 transition" title="Kembali">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-700 to-rose-900 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+                        P
+                    </div>
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900">Pre<span class="text-rose-700">lovia</span></span>
+                </a>
+                <span class="hidden sm:inline-block text-xs font-bold text-slate-400 border-l border-slate-200 pl-3">Checkout & Rekber Aman</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                <span>100% Jaminan Uang Kembali</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        
+        <!-- TAMPILAN 1: FORM PEMBAYARAN -->
+        <div id="checkoutFormSection" class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+            <div class="lg:col-span-7 space-y-5">
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-rose-700"></i>
+                            Alamat Pengiriman Pembeli
+                        </h2>
+                        <span class="text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">Alamat Utama</span>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-4 text-xs space-y-1">
+                        <p class="font-bold text-slate-900">Raka Pratama • <span class="text-slate-500 font-medium">0812-3456-7890</span></p>
+                        <p class="text-slate-600 leading-relaxed">Jl. Bhayangkara No. 45, Kec. Gunungpuyuh, Kota Sukabumi, Jawa Barat 43123</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-3">
+                    <h2 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                        <i data-lucide="truck" class="w-4 h-4 text-rose-700"></i>
+                        Pilih Kurir Pengiriman
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <label class="border-2 border-rose-700 bg-rose-50/40 rounded-2xl p-3 cursor-pointer transition">
+                            <input type="radio" name="courier" value="15000" checked onchange="updateTotal()" class="hidden">
+                            <p class="text-xs font-extrabold text-slate-900">J&T Express</p>
+                            <p class="text-[11px] text-slate-500">Estimasi 1-2 hari</p>
+                            <p class="text-xs font-bold text-rose-700 mt-1">Rp 15.000</p>
+                        </label>
+                        <label class="border border-slate-200 hover:border-rose-300 rounded-2xl p-3 cursor-pointer transition">
+                            <input type="radio" name="courier" value="18000" onchange="updateTotal()" class="hidden">
+                            <p class="text-xs font-extrabold text-slate-900">JNE Reguler</p>
+                            <p class="text-[11px] text-slate-500">Estimasi 2-3 hari</p>
+                            <p class="text-xs font-bold text-slate-700 mt-1">Rp 18.000</p>
+                        </label>
+                        <label class="border border-slate-200 hover:border-rose-300 rounded-2xl p-3 cursor-pointer transition">
+                            <input type="radio" name="courier" value="12000" onchange="updateTotal()" class="hidden">
+                            <p class="text-xs font-extrabold text-slate-900">SiCepat REG</p>
+                            <p class="text-[11px] text-slate-500">Estimasi 1-2 hari</p>
+                            <p class="text-xs font-bold text-slate-700 mt-1">Rp 12.000</p>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-4">
+                    <div>
+                        <h2 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                            <i data-lucide="wallet" class="w-4 h-4 text-rose-700"></i>
+                            Metode Pembayaran Otomatis
+                        </h2>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Dana masuk ke Rekening Bersama Prelovia dan ditahan sampai barang kamu terima.</p>
+                    </div>
+                    <div class="space-y-2.5">
+                        <label class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-rose-400 cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="payMethod" value="QRIS" checked class="accent-rose-700 w-4 h-4">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">QRIS Instan</p>
+                                    <p class="text-[11px] text-slate-500">Scan pakai DANA, GoPay, OVO, atau M-Banking</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-extrabold bg-emerald-50 text-emerald-700 px-2 py-1 rounded">Otomatis</span>
+                        </label>
+                        <label class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-rose-400 cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="payMethod" value="E-Wallet" class="accent-rose-700 w-4 h-4">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">E-Wallet (DANA / GoPay)</p>
+                                    <p class="text-[11px] text-slate-500">Bayar langsung terhubung ke aplikasi e-wallet</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500">Instan</span>
+                        </label>
+                        <label class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-rose-400 cursor-pointer transition">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="payMethod" value="VA Bank" class="accent-rose-700 w-4 h-4">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">Transfer Virtual Account Bank</p>
+                                    <p class="text-[11px] text-slate-500">BCA, Mandiri, BRI, BNI (Verifikasi otomatis)</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500">VA</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-5 sticky top-24 shadow-2xs">
+                    <h2 class="font-bold text-sm text-slate-900 border-b border-slate-100 pb-3">Ringkasan Transaksi</h2>
+                    <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold shrink-0">
+                            <i data-lucide="package" class="w-6 h-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p id="summaryItemTitle" class="text-xs font-bold text-slate-900 truncate">Jaket Coach Uniqlo Original Navy</p>
+                            <p id="summarySeller" class="text-[11px] text-slate-500 mt-0.5">Penjual: @dimas_thrift (Terverifikasi KTP)</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Harga Barang</span>
+                            <span id="summaryPrice" class="font-bold text-slate-900">Rp 220.000</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Ongkos Kirim</span>
+                            <span id="summaryShipping" class="font-bold text-slate-900">Rp 15.000</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Biaya Layanan & Proteksi Rekber</span>
+                            <span class="font-bold text-slate-900">Rp 3.000</span>
+                        </div>
+                        <div class="border-t border-slate-100 pt-3 flex justify-between items-center">
+                            <span class="font-bold text-slate-900 text-sm">Total Pembayaran</span>
+                            <span id="summaryTotal" class="font-extrabold text-xl text-rose-700">Rp 238.000</span>
+                        </div>
+                    </div>
+
+                    <button onclick="processPayment()" class="w-full py-3.5 rounded-2xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>Bayar Aman Sekarang</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAMPILAN 2: STATUS REKBER, TERIMA BARANG & KOMPLAIN -->
+        <div id="escrowTrackingSection" class="hidden max-w-3xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-2xs space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold text-slate-400">KODE INVOICE: <span class="text-slate-800">INV-PRL-2026889</span></span>
+                        <h2 id="escrowStatusHeading" class="text-xl font-extrabold text-slate-900 mt-0.5">Dana Ditahan Aman oleh Rekber Prelovia</h2>
+                    </div>
+                    <span id="escrowBadge" class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full shrink-0">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span>Dana Ditahan Sistem</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                    <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl">
+                        <p class="font-extrabold text-emerald-800">1. Dibayar</p>
+                        <p class="text-[11px] text-emerald-600">Dana aman di Prelovia</p>
+                    </div>
+                    <div id="stepShipped" class="bg-slate-50 border border-slate-200 p-3 rounded-2xl">
+                        <p class="font-extrabold text-slate-600">2. Dikirim Penjual</p>
+                        <p class="text-[11px] text-slate-400">Menunggu resi...</p>
+                    </div>
+                    <div id="stepCompleted" class="bg-slate-50 border border-slate-200 p-3 rounded-2xl">
+                        <p class="font-extrabold text-slate-600">3. Selesai / Cair</p>
+                        <p class="text-[11px] text-slate-400">Konfirmasi pembeli</p>
+                    </div>
+                </div>
+
+                <div id="sellerShipSimBox" class="bg-slate-900 text-white rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="text-xs">
+                        <p class="font-bold text-rose-300">[Mode Simulasi Alur Transaksi]</p>
+                        <p class="text-slate-300">Klik tombol di samping untuk mensimulasikan penjual memasukkan nomor resi pengiriman.</p>
+                    </div>
+                    <button onclick="simulateSellerShip()" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold shrink-0 transition">
+                        Simulasi Penjual Kirim Resi
+                    </button>
+                </div>
+
+                <div id="buyerActionBox" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="package-check" class="w-6 h-6 text-rose-700 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Paket Sudah Tiba di Alamatmu?</h3>
+                            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                                Wajib rekam video unboxing saat membuka paket. Jika barang sesuai foto & deskripsi, klik konfirmasi untuk mencairkan dana ke penjual dan beri rating amanah.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                        <button onclick="openReviewModal()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Barang Sesuai & Beri Rating</span>
+                        </button>
+                        <button onclick="openComplaintModal()" class="flex-1 py-3 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="video" class="w-4 h-4"></i>
+                            <span>Komplain & Upload Video Unboxing</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigasi Lanjutan Setelah Selesai / Komplain -->
+                <div id="nextStepNav" class="hidden pt-2 border-t border-slate-100 flex flex-wrap gap-2.5">
+                    <a href="index.html" class="flex-1 text-center py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                        Kembali ke Beranda
+                    </a>
+                    <a href="seller-dashboard.html" class="flex-1 text-center py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+                        Cek Pembukuan Penjual
+                    </a>
+                    <a href="admin-panel.html" class="flex-1 text-center py-3 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold transition">
+                        Cek Panel Super Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL RATING -->
+    <div id="reviewModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <h3 class="font-bold text-slate-900 text-base">Konfirmasi Terima & Beri Rating Jujur</h3>
+            <p class="text-xs text-slate-500">Rating tinggi membantu penjual jujur tampil di etalase teratas Prelovia.</p>
+            <div class="flex justify-center gap-2 py-2">
+                <button onclick="setStar(1)" class="text-2xl">⭐</button>
+                <button onclick="setStar(2)" class="text-2xl">⭐</button>
+                <button onclick="setStar(3)" class="text-2xl">⭐</button>
+                <button onclick="setStar(4)" class="text-2xl">⭐</button>
+                <button onclick="setStar(5)" class="text-2xl">⭐</button>
+            </div>
+            <p id="starLabel" class="text-center text-xs font-bold text-amber-600">5 Bintang — Penjual Sangat Amanah!</p>
+            <textarea rows="3" placeholder="Tulis pengalaman belanjamu..." class="w-full border border-slate-300 rounded-xl p-3 text-xs focus:outline-none focus:border-rose-700"></textarea>
+            <div class="flex gap-2">
+                <button onclick="closeModal('reviewModal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
+                <button onclick="finishOrder()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Cairkan Dana & Kirim Rating</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KOMPLAIN -->
+    <div id="complaintModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <h3 class="font-bold text-rose-800 text-base flex items-center gap-2">
+                <i data-lucide="shield-alert" class="w-5 h-5 text-rose-700"></i>
+                Ajukan Komplain & Tahan Dana Rekber
+            </h3>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-[11px] text-rose-900">
+                Pencairan dana ke penjual akan <strong>otomatis dibekukan</strong> sampai Admin memeriksa bukti video unboxing kamu.
+            </div>
+            <select class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-semibold">
+                <option>Barang Cacat Parah / Tidak Sesuai Foto</option>
+                <option>Barang Terbukti Palsu / KW</option>
+                <option>Barang yang Dikirim Salah / Kosong</option>
+            </select>
+            <div onclick="showToast('Simulasi: Video unboxing berhasil dipilih!')" class="border-2 border-dashed border-rose-300 bg-rose-50/30 rounded-xl p-4 text-center cursor-pointer">
+                <i data-lucide="video" class="w-6 h-6 text-rose-700 mx-auto mb-1"></i>
+                <p class="text-xs font-bold text-slate-800">Klik untuk Unggah Video Unboxing</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeModal('complaintModal')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
+                <button onclick="submitComplaint()" class="flex-1 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold">Bekukan Dana & Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-400"></i>
+        <span id="toastMsg">Notifikasi</span>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const itemPrice = Number(params.get('price')) || 220000;
+        const itemTitle = params.get('item') || "Jaket Coach Uniqlo Original Navy";
+        const sellerName = params.get('seller') || "dimas_thrift";
+        const platformFee = 3000;
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function initCheckout() {
+            document.getElementById('summaryItemTitle').textContent = itemTitle;
+            document.getElementById('summarySeller').textContent = `Penjual: @${sellerName} (Terverifikasi KTP)`;
+            document.getElementById('summaryPrice').textContent = formatRupiah(itemPrice);
+            updateTotal();
+            lucide.createIcons();
+        }
+
+        function updateTotal() {
+            const selectedCourier = document.querySelector('input[name="courier"]:checked');
+            const shippingCost = Number(selectedCourier.value);
+            document.querySelectorAll('input[name="courier"]').forEach(radio => {
+                const label = radio.parentElement;
+                label.className = radio.checked
+                    ? 'border-2 border-rose-700 bg-rose-50/40 rounded-2xl p-3 cursor-pointer transition'
+                    : 'border border-slate-200 hover:border-rose-300 rounded-2xl p-3 cursor-pointer transition';
+            });
+            const grandTotal = itemPrice + shippingCost + platformFee;
+            document.getElementById('summaryShipping').textContent = formatRupiah(shippingCost);
+            document.getElementById('summaryTotal').textContent = formatRupiah(grandTotal);
+        }
+
+        function processPayment() {
+            document.getElementById('checkoutFormSection').classList.add('hidden');
+            document.getElementById('escrowTrackingSection').classList.remove('hidden');
+            showToast('Pembayaran berhasil! Dana ditahan aman di Rekening Bersama Prelovia.');
+            lucide.createIcons();
+        }
+
+        function simulateSellerShip() {
+            document.getElementById('sellerShipSimBox').classList.add('hidden');
+            const stepShipped = document.getElementById('stepShipped');
+            stepShipped.className = 'bg-emerald-50 border border-emerald-200 p-3 rounded-2xl';
+            stepShipped.innerHTML = `<p class="font-extrabold text-emerald-800">2. Dikirim Penjual</p><p class="text-[11px] text-emerald-700 font-bold">Resi: JP882910442</p>`;
+            document.getElementById('escrowStatusHeading').textContent = 'Paket Sedang Dalam Pengiriman';
+            document.getElementById('buyerActionBox').classList.remove('hidden');
+            showToast('Penjual telah menginput nomor resi pengiriman!');
+            lucide.createIcons();
+        }
+
+        function openReviewModal() {
+            const m = document.getElementById('reviewModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function openComplaintModal() {
+            const m = document.getElementById('complaintModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function setStar(n) {
+            const labels = ['1 Bintang — Sangat Mengecewakan', '2 Bintang — Kurang Sesuai Deskripsi', '3 Bintang — Cukup Oke', '4 Bintang — Barang Bagus & Jujur', '5 Bintang — Penjual Sangat Amanah!'];
+            document.getElementById('starLabel').textContent = labels[n - 1];
+        }
+
+        function finishOrder() {
+            closeModal('reviewModal');
+            document.getElementById('buyerActionBox').classList.add('hidden');
+            document.getElementById('nextStepNav').classList.remove('hidden');
+            const stepCompleted = document.getElementById('stepCompleted');
+            stepCompleted.className = 'bg-emerald-50 border border-emerald-200 p-3 rounded-2xl';
+            stepCompleted.innerHTML = `<p class="font-extrabold text-emerald-800">3. Transaksi Selesai</p><p class="text-[11px] text-emerald-700">Dana cair ke penjual</p>`;
+            document.getElementById('escrowStatusHeading').textContent = 'Transaksi Selesai & Ulasan Terkirim!';
+            document.getElementById('escrowBadge').className = 'inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full';
+            document.getElementById('escrowBadge').innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>Dana Cair ke Penjual</span>`;
+            showToast('Terima kasih! Dana diteruskan ke penjual & skor Penjual Amanah diperbarui.');
+            lucide.createIcons();
+        }
+
+        function submitComplaint() {
+            closeModal('complaintModal');
+            document.getElementById('buyerActionBox').classList.add('hidden');
+            document.getElementById('nextStepNav').classList.remove('hidden');
+            document.getElementById('escrowStatusHeading').textContent = 'Transaksi Dalam Investigasi Admin';
+            document.getElementById('escrowBadge').className = 'inline-flex items-center gap-1.5 bg-rose-100 border border-rose-300 text-rose-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full';
+            document.getElementById('escrowBadge').innerHTML = `<i data-lucide="shield-alert" class="w-3.5 h-3.5"></i><span>Dana Dibekukan (Komplain)</span>`;
+            showToast('Komplain diterima! Dana aman dibekukan & masuk ke antrean Admin.');
+            lucide.createIcons();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3400);
+        }
+
+        initCheckout();
+    </script>
+</body>
+</html>

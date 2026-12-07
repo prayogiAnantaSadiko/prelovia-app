@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat & Nego Harga — Prelovia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased h-screen flex flex-col overflow-hidden">
+
+    <!-- NAVBAR -->
+    <header class="bg-white border-b border-slate-200/80 shrink-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="p-2 rounded-full hover:bg-slate-100 text-slate-600 transition" title="Kembali ke Beranda">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </a>
+                <a href="index.html" class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-700 to-rose-900 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+                        P
+                    </div>
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900">Pre<span class="text-rose-700">lovia</span></span>
+                </a>
+                <span class="hidden sm:inline-block text-xs font-bold text-slate-400 border-l border-slate-200 pl-3">Ruang Chat & Nego</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="text-xs font-bold text-slate-700 hover:text-rose-700 bg-slate-100 px-3.5 py-2 rounded-full transition">
+                    Beranda
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- AREA UTAMA CHAT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-0 sm:px-6 lg:px-8 py-0 sm:py-5 overflow-hidden">
+        <div class="bg-white sm:rounded-3xl border-x sm:border border-slate-200/80 shadow-2xs h-full flex overflow-hidden">
+            
+            <!-- SIDEBAR DAFTAR OBROLAN -->
+            <aside class="w-full md:w-80 lg:w-96 border-r border-slate-200/80 flex flex-col shrink-0 hidden md:flex">
+                <div class="p-4 border-b border-slate-100">
+                    <h2 class="font-bold text-sm text-slate-900 mb-2.5">Pesan & Penawaran</h2>
+                    <div class="flex items-center bg-slate-100 rounded-xl px-3 py-2">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 mr-2"></i>
+                        <input type="text" placeholder="Cari penjual atau barang..." class="bg-transparent text-xs w-full focus:outline-none">
+                    </div>
+                </div>
+                <div class="flex-1 overflow-y-auto divide-y divide-slate-100" id="chatList"></div>
+            </aside>
+
+            <!-- RUANG OBROLAN AKTIF -->
+            <section class="flex-1 flex flex-col h-full bg-slate-50/50">
+                <div class="bg-white px-4 sm:px-6 py-3 border-b border-slate-200/80 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div id="activeAvatar" class="w-10 h-10 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-sm">D</div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <h3 id="activeSellerName" class="font-bold text-sm text-slate-900">@dimas_thrift</h3>
+                                <i data-lucide="badge-check" class="w-4 h-4 text-rose-700 fill-rose-50"></i>
+                                <span class="text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full">⭐ 4.9 Amanah</span>
+                            </div>
+                            <p class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online • Terverifikasi KTP
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAR PRODUK YANG SEDANG DINEGO -->
+                <div class="bg-white px-4 sm:px-6 py-3 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-2xs">
+                    <div class="flex items-center gap-3">
+                        <img id="activeProdImg" src="" class="w-12 h-12 rounded-xl object-cover border border-slate-200">
+                        <div>
+                            <p id="activeProdTitle" class="text-xs font-bold text-slate-900">Nama Barang</p>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span id="activeProdOrigPrice" class="text-xs font-extrabold text-slate-900">Rp 0</span>
+                                <span id="dealPriceBadge" class="hidden text-xs font-extrabold text-white bg-emerald-600 px-2.5 py-0.5 rounded-full">Deal: Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleOfferBox()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold transition flex items-center gap-1.5">
+                            <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+                            <span>Ajukan Tawar</span>
+                        </button>
+                        <button id="checkoutBtn" onclick="goToCheckout()" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            <span id="checkoutBtnText">Beli Aman</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BANNER PERINGATAN KEAMANAN -->
+                <div class="bg-amber-50/90 border-b border-amber-200/70 px-4 py-2 text-[11px] text-amber-900 flex items-center justify-center gap-2 text-center shrink-0">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                    <span><strong>Tips Aman:</strong> Jangan pernah transfer langsung ke rekening pribadi penjual atau lanjut ke WhatsApp agar dana tetap dijamin Rekber Prelovia.</span>
+                </div>
+
+                <!-- ISI PESAN OBROLAN -->
+                <div id="messagesContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4"></div>
+
+                <!-- KOTAK INPUT TAWAR HARGA -->
+                <div id="offerBox" class="hidden bg-rose-50/90 border-t border-rose-200 px-4 sm:px-6 py-3 shrink-0">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-bold text-rose-950">Masukkan Harga Tawaranmu</p>
+                            <p class="text-[11px] text-rose-800">Penjual dapat menerima atau menolak tawaran ini langsung di chat.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="relative flex-1 sm:w-44">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500">Rp</span>
+                                <input type="number" id="offerAmountInput" placeholder="185000" class="w-full pl-9 pr-3 py-2 rounded-xl border border-rose-300 bg-white text-xs font-extrabold text-slate-900 focus:outline-none focus:border-rose-700">
+                            </div>
+                            <button onclick="sendOfferCard()" class="bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition shrink-0">Kirim Tawaran</button>
+                            <button onclick="toggleOfferBox()" class="p-2 text-slate-500 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INPUT PESAN TEKS -->
+                <div class="bg-white border-t border-slate-200/80 px-4 sm:px-6 py-3 flex items-center gap-2.5 shrink-0">
+                    <input type="text" id="chatInput" onkeypress="if(event.key==='Enter') sendTextMessage()" placeholder="Tulis pesan atau tanya detail barang ke penjual..." class="flex-1 bg-slate-100 rounded-full px-4 py-2.5 text-xs focus:outline-none focus:bg-white focus:ring-2 focus:ring-rose-600/20 border border-transparent focus:border-rose-600 transition">
+                    <button onclick="sendTextMessage()" class="w-10 h-10 rounded-full bg-rose-700 hover:bg-rose-800 text-white flex items-center justify-center shadow-xs transition shrink-0">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-400"></i>
+        <span id="toastMsg">Notifikasi</span>
+    </div>
+
+    <script>
+        const catalog = [
+            { id: 1, title: "Jaket Coach Uniqlo Original Navy", price: 220000, seller: "dimas_thrift", img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=300&q=80" },
+            { id: 2, title: "Sepatu Nike Air Force 1 White", price: 450000, seller: "kicks_amanah", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=300&q=80" },
+            { id: 3, title: "Kamera Mirrorless Sony A6000 Kit", price: 4350000, seller: "reza_motret", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=300&q=80" },
+            { id: 4, title: "Headphone Sony WH-1000XM4", price: 1650000, seller: "gadget_second", img: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=300&q=80" },
+            { id: 5, title: "Tas Ransel Fjallraven Kanken Classic", price: 550000, seller: "nadia_preloved", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=300&q=80" },
+            { id: 6, title: "Kemeja Flanel Uniqlo Kotak Merah", price: 115000, seller: "alvin_wardrobe", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=300&q=80" }
+        ];
+
+        const chatSessions = [
+            {
+                id: 1,
+                seller: "dimas_thrift",
+                productTitle: "Jaket Coach Uniqlo Original Navy",
+                origPrice: 220000,
+                agreedPrice: null,
+                productImg: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=300&q=80",
+                messages: [
+                    { sender: "buyer", type: "text", text: "Halo kak, jaket Coach Uniqlo-nya masih ada? Kancing aman semua kan?", time: "19:10" },
+                    { sender: "seller", type: "text", text: "Halo bro! Masih ready ya. Kancing aman semua mulus, boleh langsung ditawar aja kalau cocok.", time: "19:12" }
+                ]
+            },
+            {
+                id: 2,
+                seller: "kicks_amanah",
+                productTitle: "Sepatu Nike Air Force 1 White",
+                origPrice: 450000,
+                agreedPrice: 400000,
+                productImg: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=300&q=80",
+                messages: [
+                    { sender: "buyer", type: "text", text: "Boleh kurang jadi 400rb kak? Langsung checkout hari ini.", time: "18:05" },
+                    { sender: "buyer", type: "offer", amount: 400000, status: "accepted", time: "18:06" },
+                    { sender: "seller", type: "text", text: "Gas bro, tawaran 400rb udah aku terima ya. Silakan langsung checkout pakai Rekber Prelovia!", time: "18:08" }
+                ]
+            }
+        ];
+
+        let activeChatId = 1;
+
+        function initFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const prodId = Number(params.get('id'));
+            const initialOffer = Number(params.get('offer'));
+
+            if (prodId) {
+                let existing = chatSessions.find(c => c.id === prodId);
+                if (!existing) {
+                    const item = catalog.find(p => p.id === prodId) || catalog[0];
+                    existing = {
+                        id: item.id,
+                        seller: item.seller,
+                        productTitle: item.title,
+                        origPrice: item.price,
+                        agreedPrice: null,
+                        productImg: item.img,
+                        messages: [
+                            { sender: "seller", type: "text", text: `Halo bro! Terima kasih sudah mampir. Barang ${item.title} masih ready ya, silakan tanya detail atau ajukan tawaran.`, time: "Baru saja" }
+                        ]
+                    };
+                    chatSessions.unshift(existing);
+                }
+                activeChatId = existing.id;
+
+                if (initialOffer > 0) {
+                    existing.messages.push({
+                        sender: "buyer",
+                        type: "offer",
+                        amount: initialOffer,
+                        status: "pending",
+                        time: "Baru saja"
+                    });
+                }
+            }
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function getActiveChat() {
+            return chatSessions.find(c => c.id === activeChatId);
+        }
+
+        function renderChatList() {
+            const listEl = document.getElementById('chatList');
+            listEl.innerHTML = chatSessions.map(chat => {
+                const isSelected = chat.id === activeChatId;
+                const lastMsg = chat.messages[chat.messages.length - 1];
+                const previewText = lastMsg.type === 'offer' ? `Penawaran: ${formatRupiah(lastMsg.amount)}` : lastMsg.text;
+
+                return `
+                <div onclick="selectChat(${chat.id})" class="p-4 cursor-pointer transition flex items-center gap-3 ${isSelected ? 'bg-rose-50/70 border-l-4 border-rose-700' : 'hover:bg-slate-50'}">
+                    <img src="${chat.productImg}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <p class="text-xs font-bold text-slate-900 truncate">@${chat.seller}</p>
+                            <span class="text-[10px] text-slate-400">${lastMsg.time}</span>
+                        </div>
+                        <p class="text-[11px] font-semibold text-rose-700 truncate">${chat.productTitle}</p>
+                        <p class="text-[11px] text-slate-500 truncate mt-0.5">${previewText}</p>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function renderActiveChat() {
+            const chat = getActiveChat();
+            document.getElementById('activeAvatar').textContent = chat.seller.charAt(0).toUpperCase();
+            document.getElementById('activeSellerName').textContent = '@' + chat.seller;
+            document.getElementById('activeProdImg').src = chat.productImg;
+            document.getElementById('activeProdTitle').textContent = chat.productTitle;
+
+            const origPriceEl = document.getElementById('activeProdOrigPrice');
+            const dealBadgeEl = document.getElementById('dealPriceBadge');
+            const checkoutBtnText = document.getElementById('checkoutBtnText');
+
+            if (chat.agreedPrice) {
+                origPriceEl.textContent = formatRupiah(chat.origPrice);
+                origPriceEl.className = 'text-xs text-slate-400 line-through';
+                dealBadgeEl.textContent = `Harga Deal: ${formatRupiah(chat.agreedPrice)}`;
+                dealBadgeEl.classList.remove('hidden');
+                checkoutBtnText.textContent = `Checkout ${formatRupiah(chat.agreedPrice)}`;
+            } else {
+                origPriceEl.textContent = formatRupiah(chat.origPrice);
+                origPriceEl.className = 'text-xs font-extrabold text-slate-900';
+                dealBadgeEl.classList.add('hidden');
+                checkoutBtnText.textContent = 'Beli Aman';
+            }
+
+            const container = document.getElementById('messagesContainer');
+            container.innerHTML = chat.messages.map((msg, idx) => {
+                if (msg.type === 'offer') {
+                    const isAccepted = msg.status === 'accepted';
+                    return `
+                    <div class="flex justify-end">
+                        <div class="bg-white border-2 ${isAccepted ? 'border-emerald-500' : 'border-rose-600'} rounded-2xl p-4 max-w-xs w-full shadow-xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider ${isAccepted ? 'text-emerald-700 bg-emerald-50' : 'text-rose-700 bg-rose-50'} px-2 py-0.5 rounded">
+                                    ${isAccepted ? '✓ Tawaran Diterima' : 'Kartu Penawaran Harga'}
+                                </span>
+                                <span class="text-[10px] text-slate-400">${msg.time}</span>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-slate-400 line-through">${formatRupiah(chat.origPrice)}</p>
+                                <p class="text-lg font-extrabold text-slate-900">${formatRupiah(msg.amount)}</p>
+                            </div>
+                            ${!isAccepted ? `
+                                <button onclick="simulateAcceptOffer(${idx})" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">
+                                    [Simulasi] Penjual Terima Tawaran Ini
+                                </button>
+                            ` : `
+                                <p class="text-[11px] text-emerald-700 font-semibold">Harga khusus akunmu sudah aktif! Klik tombol Checkout di atas.</p>
+                            `}
+                        </div>
+                    </div>
+                    `;
+                }
+
+                const isBuyer = msg.sender === 'buyer';
+                return `
+                <div class="flex ${isBuyer ? 'justify-end' : 'justify-start'}">
+                    <div class="${isBuyer ? 'bg-rose-700 text-white rounded-2xl rounded-tr-xs' : 'bg-white border border-slate-200/80 text-slate-800 rounded-2xl rounded-tl-xs'} px-4 py-2.5 max-w-md shadow-2xs">
+                        <p class="text-xs leading-relaxed">${msg.text}</p>
+                        <p class="text-[10px] ${isBuyer ? 'text-rose-200' : 'text-slate-400'} text-right mt-1">${msg.time}</p>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            container.scrollTop = container.scrollHeight;
+            lucide.createIcons();
+        }
+
+        function selectChat(id) {
+            activeChatId = id;
+            renderChatList();
+            renderActiveChat();
+        }
+
+        function toggleOfferBox() {
+            const box = document.getElementById('offerBox');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('offerAmountInput').focus();
+            }
+        }
+
+        function sendOfferCard() {
+            const input = document.getElementById('offerAmountInput');
+            const amount = Number(input.value);
+            if (!amount || amount <= 0) {
+                showToast('Masukkan nominal tawaran dulu bro!');
+                return;
+            }
+            const chat = getActiveChat();
+            chat.messages.push({ sender: 'buyer', type: 'offer', amount: amount, status: 'pending', time: 'Baru saja' });
+            input.value = '';
+            toggleOfferBox();
+            renderChatList();
+            renderActiveChat();
+            showToast('Kartu penawaran terkirim! Klik tombol simulasi penjual di kartu chat.');
+        }
+
+        function simulateAcceptOffer(msgIndex) {
+            const chat = getActiveChat();
+            const offerMsg = chat.messages[msgIndex];
+            offerMsg.status = 'accepted';
+            chat.agreedPrice = offerMsg.amount;
+            chat.messages.push({ sender: 'seller', type: 'text', text: `Oke deal di harga ${formatRupiah(offerMsg.amount)} ya bro! Silakan langsung klik Checkout di atas.`, time: 'Baru saja' });
+            renderChatList();
+            renderActiveChat();
+            showToast(`Deal! Harga otomatis berubah menjadi ${formatRupiah(offerMsg.amount)}.`);
+        }
+
+        function sendTextMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const chat = getActiveChat();
+            chat.messages.push({ sender: 'buyer', type: 'text', text: text, time: 'Baru saja' });
+            input.value = '';
+            renderChatList();
+            renderActiveChat();
+        }
+
+        function goToCheckout() {
+            const chat = getActiveChat();
+            const finalPrice = chat.agreedPrice || chat.origPrice;
+            window.location.href = `checkout.html?price=${finalPrice}&item=${encodeURIComponent(chat.productTitle)}&seller=${chat.seller}`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3400);
+        }
+
+        initFromUrl();
+        renderChatList();
+        renderActiveChat();
+    </script>
+</body>
+</html>
