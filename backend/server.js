@@ -104,9 +104,8 @@ async function seedInitialData() {
 
         console.log('✓ Data awal Prelovia berhasil dimasukkan!');
     } catch (err) {
-        console.error('⚠ Gagal terhubung ke MySQL:', err.message);
-        console.error('  Pastikan XAMPP/Laragon MySQL aktif dan database/schema.sql sudah di-import.');
-    }
+    console.error('⚠️ Gagal terhubung ke MySQL:', err.code, err.message);
+}
 }
 
 // ============================================================================
