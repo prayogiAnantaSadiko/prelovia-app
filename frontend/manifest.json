@@ -8,11 +8,17 @@
   "theme_color": "#881337",
   "orientation": "portrait",
   "icons": [
-    {
-      "src": "/logo-prelovia.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
-    }
-  ]
+  {
+    "src": "/logo-prelovia.png",
+    "sizes": "192x192",
+    "type": "image/png",
+    "purpose": "any maskable"
+  },
+  {
+    "src": "/logo-prelovia.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any maskable"
+  }
+]
 }
