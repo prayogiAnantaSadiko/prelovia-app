@@ -104,7 +104,7 @@
     </div>
 
     <script>
-        const API_BASE = window.location.port === '3000' ? '' : 'http://localhost:3000';
+        const API_BASE = window.location.protocol.startsWith('http') ? '' : 'http://localhost:3000';
 
         function switchAdminTab(tab, btn) {
             document.querySelectorAll('.admin-section').forEach(s => s.classList.add('hidden'));

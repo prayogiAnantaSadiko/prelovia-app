@@ -139,7 +139,7 @@
     </div>
 
     <script>
-        const API_BASE = window.location.port === '3000' ? '' : 'http://localhost:3000';
+        const API_BASE = window.location.protocol.startsWith('http') ? '' : 'http://localhost:3000';
         const params = new URLSearchParams(window.location.search);
         if (params.get('reason') === 'login_required') document.getElementById('redirectAlert').classList.remove('hidden');
         if (params.get('tab') === 'register') switchAuthTab('register');
